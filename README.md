@@ -1,83 +1,77 @@
-# Chicken-Catcher
+# 🐔 Catch the Chicken — A Reflex Game in Pygame
 
-A fun and interactive PyGame where players catch a chicken that moves randomly around the screen! Test your reflexes and accuracy as you try to catch the chicken as many times as possible before time runs out—or before the chicken escapes.
+![Python](https://img.shields.io/badge/Python-3.7%2B-3776AB?logo=python&logoColor=white)
+![Pygame](https://img.shields.io/badge/Pygame-2.x-green)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 
-🎮 Features
-Dynamic Gameplay: The chicken moves randomly every few seconds to keep you on your toes.
+A fast-paced arcade game: a jittery chicken jumps around the screen and you have **5 seconds** to click it before it escapes. Every catch scores a point, every 10 catches adds time to the clock, and three missed clicks end the game.
 
-Score Tracking: Earn points for each successful catch. Every 10 catches adds extra time!
+---
 
-Timers:
+## 🎮 Gameplay
 
-Game timer (45 seconds, extendable by catching chickens)
+| Rule | Value |
+|---|---|
+| Game timer | 45 s, **+10 s for every 10 catches** |
+| Time to catch each chicken | 5 s, or it escapes and the game ends |
+| Missed clicks allowed | 2 (the 3rd miss ends the game) |
+| Score | 1 point per catch, best score saved between sessions |
 
-Chicken timer (5 seconds to catch before game over)
+The chicken **vibrates** by up to ±15 px every frame, which makes it harder to hit.
 
-Vibration Effect: The chicken shakes slightly for a more challenging experience.
+## ✨ Features
 
-High Score Leaderboard: Your highest score is saved between sessions.
+- Random chicken placement and jitter
+- Two timers: the game clock and a per-chicken clock
+- Persistent high score (`leaderboard.txt`) with a new-high-score message
+- Sound effects and background music
+- Pause, restart and quit controls
+- Clear error messages for missing assets
 
-Sound Effects: Catch sounds, game over music, and background music enhance the experience.
+## ⌨️ Controls
 
-Click Penalty: Click outside the chicken 3 times and the game ends.
+| Input | Action |
+|---|---|
+| <kbd>Enter</kbd> | Start |
+| Mouse click | Catch the chicken |
+| <kbd>P</kbd> | Pause |
+| <kbd>R</kbd> | Restart after game over |
+| <kbd>Q</kbd> | Quit after game over |
 
-New High Score Celebration: Get a special message when you beat your previous best.
+## 🚀 Run it
 
-🕹️ Controls
-Enter: Start the game
-
-P: Pause the game
-
-R: Restart after game over
-
-Q: Quit the game
-
-Mouse Click: Catch the chicken
-
-📁 Required Files
-Make sure these files are in the same directory as catch_the_chicken.py:
-
-Images:
-chicken.png (50x50 recommended)
-
-Sounds:
-catch_sound.wav
-
-game_over.wav
-
-background_music.wav
-
-Leaderboard:
-leaderboard.txt (will be created automatically)
-
-🚀 How to Run
-Install Python (3.7 or later)
-
-Install PyGame:
-
-bash
+```bash
+git clone https://github.com/K-Jyothish/Chicken-Catcher.git
+cd Chicken-Catcher/catch_the_chicken
 pip install pygame
-Place all required files in the same folder
-
-Run the game:
-
-bash
 python catch_the_chicken.py
-📊 Scoring
-Each catch = 1 point
+```
 
-Every 10 catches = +10 seconds to game timer
+Run it from inside `catch_the_chicken/`: the game loads its images and sounds from the current folder.
 
-New high scores are automatically saved
+## 🗂️ Project structure
 
-🛠️ Technical Details
-Built with PyGame
+```
+catch_the_chicken/
+├── catch_the_chicken.py   # game loop, timers, scoring, input
+├── chicken.png            # sprite (scaled to 50×50)
+├── catch_sound.wav
+├── game_over.wav
+├── background_music.wav
+└── leaderboard.txt        # high score (created automatically)
+```
 
-Object-oriented design with clear functions
+## 🛠️ Technical notes
 
-Error handling for missing files
+- Built with Pygame: 800×600 window, 30 FPS game loop
+- Timers use `pygame.time.get_ticks()`
 
-Frame rate: 30 FPS
+## 🔮 Ideas
 
-Screen resolution: 800x600
+- Difficulty levels (faster chicken, shorter timer)
+- Top-10 leaderboard with player names
+- Package as a standalone executable with PyInstaller
 
+## 📜 License
+
+MIT License – see [LICENSE](LICENSE).
